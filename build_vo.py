@@ -15,7 +15,7 @@ for n,i in enumerate(keep):
     a,b=seg[i]
     a2=max(0,a-0.03); b2=b+0.07
     filt.append(f"[0:a]atrim={a2:.3f}:{b2:.3f},asetpts=PTS-STARTPTS[s{i}]")
-    g=gapafter.get(i,0.17) if n<len(keep)-1 else 0.8
+    g=gapafter.get(i,float(os.environ.get('DEFGAP','0.17'))) if n<len(keep)-1 else 0.8
     filt.append(f"aevalsrc=0:d={g}:s=44100[g{i}]")
     d=b2-a2
     t0=t; t1=t+d

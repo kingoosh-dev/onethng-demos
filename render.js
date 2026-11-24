@@ -2,9 +2,9 @@ const { chromium } = require('playwright'); const fs=require('fs');
 const ROOT='/home/claude/themes/preview'; const V=process.argv[2], mode=process.argv[3];
 const D='/home/claude/reels2';
 const meta=JSON.parse(fs.readFileSync(`${D}/${V}.json`)); const shots=JSON.parse(fs.readFileSync(`${D}/shots.json`))[V==='wombat'?'wombat':V];
-const HOT={emu:['AND LOST.','OF TANKS.”'],wombat:['CUBES.'],titicaca:['THE NAME.'],shitterton:['SH*TTERTON.','TRY STEALING THAT.'],boring:['BLAND.']}[V];
+const HOT={emu:['AND LOST.','OF TANKS.”'],wombat:['CUBES.'],titicaca:['THE NAME.'],shitterton:['SH*TTERTON.','TRY STEALING THAT.'],boring:['BLAND.'],venus:['THAN A WHOLE YEAR.','A FEW SECONDS.'],mantis:['AROUND IT BOILS.','HITS TWICE.'],eiffel:['GROWS TALLER.','NOBODY FORGETS IT.'],hell:['EVERY WINTER.','“GODS EXPEDITION.”','NEVER.'],tardi:['WITH NO SUIT.','NOBODY NOTICES IT.']}[V];
 const CL={};try{for(const d of fs.readdirSync(D+'/clips'))CL[d]=fs.readdirSync(D+'/clips/'+d).length}catch(e){}
-const CFG={kind:meta.kind,story:meta.story,shots:shots.map(s=>[s[0],s[1],s[3]]),hot:HOT,clips:CL};
+const CFG={kind:meta.kind,story:meta.story,g:meta.g,shots:shots.map(s=>[s[0],s[1],s[3]]),hot:HOT,clips:CL};
 (async()=>{
   const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:1080,height:1920}});
   await ctx.route('http://localhost:8811/**', r=>{ const p=ROOT+decodeURIComponent(new URL(r.request().url()).pathname);

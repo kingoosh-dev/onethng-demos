@@ -38,6 +38,8 @@ body{font-family:'Nunito Sans',sans-serif;color:var(--deep);position:relative}
 <div id="T2" class="scene"><p class="hd" id="t2h" style="top:110px;font-size:120px">Built <em>in.</em></p><div class="phone" id="tp" style="left:310px;top:330px"><div class="sc"><img id="tpi" src="img/dewy-mobile.jpg"></div></div>
  <div class="chip m" id="b1" style="left:40px;top:520px">★ Reviews</div><div class="chip m" id="b2" style="left:700px;top:800px">Bundles</div><div class="chip m" id="b3" style="left:40px;top:1100px">First-order popup</div></div>
 <div id="T3" class="scene"><p class="k" style="top:240px">What you won't pay for</p><div id="trows"></div><div class="chip m" id="tc" style="left:270px;top:940px;font-size:52px;padding:22px 40px">No monthly apps</div></div>
+<div id="F1" class="scene"><p class="hd" id="f1h" style="top:110px;font-size:130px">Drape <em>Lite</em></p><div class="phone" id="fp1" style="left:310px;top:330px"><div class="sc"><img id="f1i" src="img/drapelite-mobile.jpg"></div></div><div class="chip m" id="f1a" style="left:40px;top:1380px;font-size:44px">100% free</div><div class="chip b" id="f1b" style="left:560px;top:620px">Fashion · Streetwear</div></div>
+<div id="F2" class="scene"><p class="hd" id="f2h" style="top:110px;font-size:112px">Free <em>download</em></p><div class="phone" id="fp2" style="left:310px;top:330px"><div class="sc"><img id="f2i" src="img/drapelite-mobile.jpg"></div></div><div class="chip m" id="f2a" style="left:40px;top:560px">✓ Free download</div><div class="chip b" id="f2b" style="left:640px;top:1100px">✓ Live demo</div></div>
 <div id="E" class="scene"><div id="lg" style="position:absolute;left:0;right:0;top:560px;display:flex;align-items:center;justify-content:center;gap:26px"><svg viewBox="0 0 100 100" width="130" height="130"><rect width="100" height="100" rx="24" fill="#FF7A45"/><path d="M33.5,39.5 L50.5,26.5 L50.5,72" fill="none" stroke="#0B0B0D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="68.5" r="7" fill="#0B0B0D"/></svg><span style="font:800 120px/1 'Outfit';letter-spacing:-.045em;color:#0B0B0D">One Thng</span></div>
  <p class="k" id="ek" style="top:760px;opacity:0"></p><div class="btn" id="kb" style="top:880px">Link in bio →</div></div>
 <div id="cap"><span></span></div>
@@ -49,9 +51,10 @@ const SS={};TL.sent.forEach(s=>SS[s.i]=s.t0);const S=i=>{for(let j=i;j<=80;j++)i
 const C=(txt,n)=>{const m=TL.caps.filter(c=>c.text===txt);const r=(m[n||0]||m[0]);return r?r.t0:1e9};
 function pop(el,k,rot){el.style.opacity=k>0?Math.min(1,k*3):0;el.style.transform=`scale(${k<=0?0:back(k)}) rotate(${rot||0}deg)`}
 function stamp(el,k,rot){el.style.opacity=k>0?1:0;el.style.transform=`rotate(${rot||-8}deg) scale(${k<=0?0:2.2-1.2*eo(k)})`}
-const O=CFG.story, END=TL.total+5, PACK=CFG.kind==='pack';
+const O=CFG.story, END=TL.total+5, PACK=CFG.kind==='pack', FREE=CFG.kind==='free', G1=CFG.g||2, OT=O+G1-2;
+const GC=TL.caps.filter(c=>c.s===O+G1-1).slice(-1)[0], GT=GC?GC.t0:1e9;
 // story scenes
-let h='';CFG.shots.forEach((s,i)=>{h+=`<div id="S${i}" class="scene"><div class="ph" id="ph${i}"><img src="img/${s[1]}.jpg"></div>${s[2]?`<p class="ttl" id="tt${i}">${s[2]}</p>`:''}</div>`});$('#story').innerHTML=h;
+let h='';CFG.shots.forEach((s,i)=>{h+=`<div id="S${i}" class="scene"><div class="ph" id="ph${i}"><img src="img/${s[1]}.jpg"></div>${s[2]?`<p class="ttl" id="tt${i}" style="font-size:${s[2].length>14?92:s[2].length>10?110:128}px">${s[2]}</p>`:''}</div>`});$('#story').innerHTML=h;
 h='';for(let i=0;i<6;i++){h+=`<div class="store" style="left:${70+(i%3)*325}px;top:${420+Math.floor(i/3)*500}px"><div class="b"></div><div class="h"></div><div class="l" style="width:55%"></div><div class="l" style="width:35%"></div><div class="g"><b></b><b></b><b></b><b></b></div></div>`}$('#grid').innerHTML=h;
 h='';[['3D hero'],['Bundle builder'],['First-order popup']].forEach((r,i)=>{h+=`<div class="row" style="top:${360+i*160}px"><span>${r[0]}</span><span class="r" style="color:var(--mag)">✓ BUILT IN</span></div>`});$('#rows').innerHTML=h;
 h='';[['Reviews app'],['Bundles app'],['Popup app']].forEach((r,i)=>{h+=`<div class="row" style="top:${360+i*160}px"><span>${r[0]}</span><span class="r">£ / MONTH</span><i class="x"></i></div>`});$('#trows').innerHTML=h;
@@ -59,8 +62,9 @@ const TH=['dewy','fetch','ember','vigor','lustre','roast','drape','snug','nook',
 h='';[0,1,2].forEach(i=>{h+=`<div class="phone fp" data-i="${i}" style="left:${[60,310,560][i]}px;top:${[420,360,420][i]}px;transform:scale(.8)"><div class="sc"><img class="fpi" src="img/${TH[i]}-mobile.jpg"></div></div>`});$('#fan').innerHTML=h;
 // scene table
 const SC=[];CFG.shots.forEach((s,i)=>{const nx=i+1<CFG.shots.length?CFG.shots[i+1][0]:O;SC.push(['#S'+i,S(s[0]),S(nx)])});
-if(PACK){SC.push(['#G',S(O),S(O+2)],['#P1',S(O+2),S(O+3)],['#P2',S(O+3),S(O+4)],['#P3',S(O+4),S(O+5)],['#R',S(O+5),S(O+6)],['#E',S(O+6),END])}
-else{SC.push(['#G',S(O),S(O+2)],['#T1',S(O+2),S(O+3)],['#T2',S(O+3),S(O+4)],['#T3',S(O+4),S(O+5)],['#E',S(O+5),END])}
+if(FREE){SC.push(['#G',S(O),S(OT+2)],['#F1',S(OT+2),S(OT+3)],['#F2',S(OT+3),S(OT+4)],['#E',S(OT+4),END])}
+else if(PACK){SC.push(['#G',S(O),S(OT+2)],['#P1',S(OT+2),S(OT+3)],['#P2',S(OT+3),S(OT+4)],['#P3',S(OT+4),S(OT+5)],['#R',S(OT+5),S(OT+6)],['#E',S(OT+6),END])}
+else{SC.push(['#G',S(O),S(OT+2)],['#T1',S(OT+2),S(OT+3)],['#T2',S(OT+3),S(OT+4)],['#T3',S(OT+4),S(OT+5)],['#E',S(OT+5),END])}
 SC.forEach(x=>{x[1]-=.08;x[2]-=.08});SC[0][1]=-1;
 window.TIMES=Object.fromEntries(SC.map(x=>[x[0],+x[1].toFixed(2)]));
 const on=id=>{const s=SC.find(x=>x[0]===id);return s&&t0>=s[1]-.1&&t0<s[2]+.3};let t0=0;
@@ -72,18 +76,20 @@ window.render=function(t){t0=t;
     else{const z=i%2?1.05-.05*k:1+.05*k;$('#ph'+i).style.transform=`scale(${z})`}
     const tt=$('#tt'+i);if(tt){const q=p(t,a+.15,.35);pop(tt,q,i%2?2:-2)}});
   if(on('#G')){const a=S(O);pop($('#gh'),p(t,a,.35),-2);document.querySelectorAll('#G .store').forEach((el,i)=>{const k=eo(p(t,a+.15+i*.09,.35));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*70}px)`});
-    const g=p(t,C("IMPRESSION YOU GET."),.4);$('#grid').style.filter=`grayscale(${g}) blur(${g*3}px)`;$('#grid').style.opacity=1-.5*g;stamp($('#gs'),p(t,C("IMPRESSION YOU GET."),.25),-8)}
-  [['#P1','#pp1','#p1h','#p1c',O+2],['#P2','#pp2','#p2h','#p2c',O+3],['#P3','#pp3','#p3h','#p3c',O+4]].forEach(([sc,ph,hd,ch,i])=>{if(!on(sc))return;const a=S(i);const k=eo(p(t,a,.45));$(ph).style.transform=`translateY(${(1-k)*240}px) rotate(${(1-k)*-5}deg)`;pop($(hd),p(t,a,.3),-2);pop($(ch),p(t,a+.7,.3),i%2?3:-3);
+    const g=p(t,GT,.4);$('#grid').style.filter=`grayscale(${g}) blur(${g*3}px)`;$('#grid').style.opacity=1-.5*g;stamp($('#gs'),p(t,GT,.25),-8)}
+  [['#P1','#pp1','#p1h','#p1c',OT+2],['#P2','#pp2','#p2h','#p2c',OT+3],['#P3','#pp3','#p3h','#p3c',OT+4]].forEach(([sc,ph,hd,ch,i])=>{if(!on(sc))return;const a=S(i);const k=eo(p(t,a,.45));$(ph).style.transform=`translateY(${(1-k)*240}px) rotate(${(1-k)*-5}deg)`;pop($(hd),p(t,a,.3),-2);pop($(ch),p(t,a+.7,.3),i%2?3:-3);
     if(sc==='#P2'){$('#p2i').style.transform=`translateY(${-28*eio(p(t,a+.4,1.8))}%)`}});
-  if(on('#R')){const a=S(O+5);document.querySelectorAll('#R .row').forEach((el,i)=>{const k=eo(p(t,a+i*.12,.3));el.style.opacity=k;el.style.transform=`translateX(${(1-k)*-120}px)`});pop($('#rc'),p(t,C('NO MONTHLY APPS.'),.3),-3)}
-  if(on('#T1')){const a=S(O+2);document.querySelectorAll('.fp').forEach((el,i)=>{const k=eo(p(t,a+i*.15,.45));const r=[-8,0,8][i];el.style.transform=`translateY(${(1-k)*300}px) rotate(${r*k}deg) scale(.8)`;el.style.zIndex=i==1?3:1;
+  if(on('#R')){const a=S(OT+5);document.querySelectorAll('#R .row').forEach((el,i)=>{const k=eo(p(t,a+i*.12,.3));el.style.opacity=k;el.style.transform=`translateX(${(1-k)*-120}px)`});pop($('#rc'),p(t,C('NO MONTHLY APPS.'),.3),-3)}
+  if(on('#T1')){const a=S(OT+2);document.querySelectorAll('.fp').forEach((el,i)=>{const k=eo(p(t,a+i*.15,.45));const r=[-8,0,8][i];el.style.transform=`translateY(${(1-k)*300}px) rotate(${r*k}deg) scale(.8)`;el.style.zIndex=i==1?3:1;
       const im=el.querySelector('img');const cyc=Math.floor(Math.max(0,t-a)/1.1);im.src=`img/${TH[(i+cyc*3)%TH.length]}-mobile.jpg`;im.style.transform=`translateY(${-12*((t-a)%1.1)/1.1}%)`});
     pop($('#t1h'),p(t,a,.3),-2);pop($('#t1c'),p(t,C('BUILT FOR YOUR NICHE.'),.3),-3)}
-  if(on('#T2')){const a=S(O+3);const k=eo(p(t,a,.45));$('#tp').style.transform=`translateY(${(1-k)*240}px)`;$('#tpi').style.transform=`translateY(${-30*eio(p(t,a+.3,2.2))}%)`;pop($('#t2h'),p(t,C('ALREADY BUILT IN.'),.3),-2);
+  if(on('#T2')){const a=S(OT+3);const k=eo(p(t,a,.45));$('#tp').style.transform=`translateY(${(1-k)*240}px)`;$('#tpi').style.transform=`translateY(${-30*eio(p(t,a+.3,2.2))}%)`;pop($('#t2h'),p(t,C('ALREADY BUILT IN.'),.3),-2);
     [['#b1',a+.2],['#b2',a+.55],['#b3',a+.9]].forEach(([id,s],i)=>pop($(id),p(t,s,.3),i%2?4:-4))}
-  if(on('#T3')){const a=S(O+4);document.querySelectorAll('#T3 .row').forEach((el,i)=>{const k=eo(p(t,a+i*.1,.3));el.style.opacity=k;el.style.transform=`translateX(${(1-k)*-120}px)`;el.querySelector('.x').style.transform=`scaleX(${p(t,a+.4+i*.1,.2)})`});pop($('#tc'),p(t,a+.8,.3),-3)}
-  if(on('#E')){const a=S(PACK?O+6:O+5);$('#lg').style.transform=`scale(${p(t,a,.4)<=0?0:.7+.3*back(p(t,a,.4))})`;const ek=$('#ek');ek.textContent=PACK?'Drop-in sections for Shopify':'Shopify themes · free demo';ek.style.opacity=p(t,a+.25,.3);
+  if(on('#T3')){const a=S(OT+4);document.querySelectorAll('#T3 .row').forEach((el,i)=>{const k=eo(p(t,a+i*.1,.3));el.style.opacity=k;el.style.transform=`translateX(${(1-k)*-120}px)`;el.querySelector('.x').style.transform=`scaleX(${p(t,a+.4+i*.1,.2)})`});pop($('#tc'),p(t,a+.8,.3),-3)}
+  if(on('#E')){const a=S(PACK?OT+6:FREE?OT+4:OT+5);$('#lg').style.transform=`scale(${p(t,a,.4)<=0?0:.7+.3*back(p(t,a,.4))})`;const ek=$('#ek');ek.textContent=PACK?'Drop-in sections for Shopify':FREE?'Free Shopify theme · Drape Lite':'Shopify themes · free demo';ek.style.opacity=p(t,a+.25,.3);
     const b=p(t,a+.35,.35);$('#kb').style.opacity=b;$('#kb').style.transform=`scale(${b<=0?0:back(b)*(1+.03*Math.sin((t-a)*6))})`}
+  if(on('#F1')){const a=S(OT+2);const k=eo(p(t,a,.45));$('#fp1').style.transform=`translateY(${(1-k)*240}px) rotate(${(1-k)*-5}deg)`;pop($('#f1h'),p(t,a,.3),-2);$('#f1i').style.transform=`translateY(${-24*eio(p(t,a+.4,2.6))}%)`;pop($('#f1a'),p(t,C('IS A FREE SHOPIFY THEME'),.3),-3);pop($('#f1b'),p(t,C('FOR FASHION'),.3),3)}
+  if(on('#F2')){const a=S(OT+3);const k=eo(p(t,a,.35));$('#fp2').style.transform=`translateY(${(1-k)*120}px)`;pop($('#f2h'),p(t,a,.3),-2);$('#f2i').style.transform=`translateY(${-24-30*eio(p(t,a+.2,2.4))}%)`;pop($('#f2a'),p(t,a+.25,.3),-3);pop($('#f2b'),p(t,C('TRY THE LIVE DEMO FIRST.'),.3),3)}
   const c=TL.caps.find(c=>t>=c.t0&&t<c.t1),cap=$('#cap span');
   if(c){cap.textContent=c.text;cap.style.visibility='visible';const k=p(t,c.t0,.09);cap.style.transform=`rotate(-2deg) scale(${.85+.15*eo(k)})`;cap.style.background=(CFG.hot||[]).includes(c.text)||c.text.includes('LINK IN BIO')?'#E2197F':'#3B63C9'} else cap.style.visibility='hidden';
 };
