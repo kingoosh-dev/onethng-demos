@@ -16,3 +16,18 @@ shi_12 ad1435cd-14d5-4fed-9f2b-72ea849015ef
 shi_10 9ec93ed6-1767-43d2-b20b-78c7df9bea5e
 bor_0 a84f9f59-555b-4981-8ec6-30a448c93675
 bor_3 39360b05-b874-4db8-8a5a-1279f2723be6
+vid bow_0 a30b46cd-08cf-4a66-915c-429af3684aa6
+vid neu_0 fe70f129-e8de-4e5c-807d-9bd5753f3fce
+vid ben_0 cac66029-7d67-493a-857d-e88f744953eb
+vid uni_0 9c9540c4-1714-4f60-8018-48f7037064dc
+vid fac_0 2c14bf73-eacb-4849-b9b7-81fca1bbf19e
+vid bow_7 0dac7a7c-7225-42c1-89fb-bbf470ef788b
+vid neu_6 5469e2c0-475a-42db-8d28-84a05aba7bcb
+vid ben_2 cd60a7d2-7cac-4b85-8cdc-5328097dc08c
+vid ben_8 d5d44908-6849-4e4a-a9a9-7d2bc86150f4
+vid fac_2 538e6369-225b-41bd-96e0-4505093b8e29
+vid uni_4 4a8c589e-c6c6-4a30-8e66-981cd41e44a9
+vid uni_10 cb707cc8-033f-4371-baf0-4742a1dfe8b8
+vid bow_5 a4173fef-76b3-4ff8-9546-e8fc3b0e4a4d
+vid neu_9 a3aa7d34-6764-41f9-b205-235dc6995b7c
+vid fac_8 2e7e0fb8-c6a3-4d2b-87a9-a5205ffb357e

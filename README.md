@@ -10,3 +10,10 @@ used_topics.txt lists topics already made — never repeat.
 - Higgsfield limits: 8 concurrent jobs total, 4 concurrent video jobs. nano_banana_2_1 2k = 2 credits, minimax_h3 5s = 10 credits. eleven_v4 VO ~1,000-1,100 credits per ~70s script.
 - Prompt tip: the phrase "top 20% and bottom 25% only background" sometimes produces inset panels/bands; use "one single continuous scene that fills the whole frame edge to edge; no inset panels, frames, borders or lighter rectangles" instead. For mantis shrimp say "NO crab pincers".
 - img/drapelite-mobile.jpg = full-page mobile screenshot of the drape-lite demo (demo banner and tab bar hidden).
+
+## Notes added 1 Dec 2026
+- Hook-first openings: line 0 is the curiosity line, shot 0 is an animated scroll-stopper (title pops at 0.15s, frame 0 is the image).
+- wk/build_vo2.py = build_vo.py plus TAIL (first tail seg index) and TTEMPO (tempo for tail segs) to keep the product part <= 12s. e.g. bigben TEMPO=1.03 TTEMPO=1.18 TAIL=12.
+- Short stills prompt wrapper (works fine): "Art style from the reference image only: pastel cartoon illustration, clean dark outlines, soft aqua, pink and orange palette, textured coloured-pencil shading. Subject: ... Vertical 9:16, a single full-bleed image, not a collage; one continuous scene filling the frame edge to edge, no inset panels, frames or borders. Main subject centred in the middle band (25% to 72% of the height), fully visible. No text, no letters, no words."
+- minimax_h3 clips take ~7-8 min per batch of 4. If a clip zooms in hard, delete the later frames in clips/<name>/ so the ping-pong stays wide (done for ben_0).
+- wk/chk.sh V grabs frame 0 + a frame 0.6s into each sentence into wk/chk_V.jpg for the shot-match review.
