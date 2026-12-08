@@ -17,3 +17,12 @@ used_topics.txt lists topics already made — never repeat.
 - Short stills prompt wrapper (works fine): "Art style from the reference image only: pastel cartoon illustration, clean dark outlines, soft aqua, pink and orange palette, textured coloured-pencil shading. Subject: ... Vertical 9:16, a single full-bleed image, not a collage; one continuous scene filling the frame edge to edge, no inset panels, frames or borders. Main subject centred in the middle band (25% to 72% of the height), fully visible. No text, no letters, no words."
 - minimax_h3 clips take ~7-8 min per batch of 4. If a clip zooms in hard, delete the later frames in clips/<name>/ so the ping-pong stays wide (done for ben_0).
 - wk/chk.sh V grabs frame 0 + a frame 0.6s into each sentence into wk/chk_V.jpg for the shot-match review.
+
+## Notes added 8 Dec 2026
+- Only 3 reels this week (anglerfish free, Golden Gate free, Pisa pack): Higgsfield balance was 318 with no refill visible, ~60/reel; made 3 (180 credits incl. 7 regenerated stills), 138 left after.
+- eleven_v4 VO: generate_speech reports a pre-charge estimate (~2,600-2,900); actual charge from get_flow_run_status was ~1,090-1,240 per ~75s take.
+- Stills come back 1536x2752; wk/get.sh NAME URL downloads + crops to img/NAME.jpg (cloudfront is reachable from the shell).
+- Style ref leaks characters (emu, bush hat) into scenery shots; add "(do not copy any character, animal, hat or object from it)" to the wrapper.
+- For "males have no lure" type lines say "plain smooth head, NO rod, NO lure, NO light; only the female has a lure" or the model copies the lure.
+- wk/chk.sh V = sampled frames at each sentence (pre-render); wk/vchk.sh V = same check on out/V.mp4.
+- Pack tail kept <=12s with TEMPO=1.1 TTEMPO=1.28 TAIL=13 GAPS 0.2 on the tail lines.

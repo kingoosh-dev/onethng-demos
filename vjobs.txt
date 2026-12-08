@@ -31,3 +31,9 @@ vid uni_10 cb707cc8-033f-4371-baf0-4742a1dfe8b8
 vid bow_5 a4173fef-76b3-4ff8-9546-e8fc3b0e4a4d
 vid neu_9 a3aa7d34-6764-41f9-b205-235dc6995b7c
 vid fac_8 2e7e0fb8-c6a3-4d2b-87a9-a5205ffb357e
+vid ang_0 76714d1b-13c2-4a8e-b03b-0ae7aad40eb7
+vid ang_5 0d87a8c9-280b-4a59-a2ad-3ea95e71284b
+vid ang_6 ae9e581f-42cc-4672-a259-0d6373c3da96
+vid gg_0 4c982a0f-ce0d-40d4-a8be-9b472b7aad64
+vid gg_7 137717da-804c-4ef8-b665-4a7cda922831
+vid gg_10 c60de9e9-7fe8-47af-8737-752febbfbb98
